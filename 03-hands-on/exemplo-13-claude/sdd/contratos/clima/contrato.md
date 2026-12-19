@@ -1,9 +1,10 @@
-# Impacto contratual - Clima
+# Contrato vivo — Clima
 
-Contrato inicial do domínio `clima` (não há `sdd/contratos/clima/`). Fontes:
-`prd.md`, `techspec.md` e ADR-001 a ADR-005 deste incremento.
+## Propósito
 
-## Comportamentos novos
+Painel de clima atual: busca de cidades habitadas, clima por coordenadas ou localização do navegador, via backend que consulta a Open-Meteo, com erros padronizados.
+
+## Comportamentos
 
 ### Comportamento: Busca de cidades habitadas
 
@@ -43,7 +44,7 @@ vírgula.
 O sistema deve rejeitar com 400 `application/problem+json`, sem consultar o
 provedor: `name` ausente ou fora de 2–100 caracteres após trim (detail "O
 parâmetro 'name' deve ter entre 2 e 100 caracteres."); `latitude`/`longitude`
-ausente, não numérico ou fora de [-90, 90] / [-180, 180] (detail "Os
+ausente, não numérico (sem sufixos como `10d`, hexadecimal ou mais de 32 caracteres) ou fora de [-90, 90] / [-180, 180] (detail "Os
 parâmetros 'latitude' (-90 a 90) e 'longitude' (-180 a 180) são
 obrigatórios.").
 
@@ -97,10 +98,12 @@ consultando a Open-Meteo Forecast com `timezone=auto`.
 O sistema deve responder 502 (detail "Serviço de clima indisponível.") quando
 a Open-Meteo responder 4xx/5xx, recusar a conexão ou devolver JSON inválido ou
 incompleto, e 504 (detail "O serviço de clima não respondeu a tempo.") em
-timeout de conexão (3s) ou leitura (5s), sem expor detalhes internos e sem
+timeout de conexão (3s) ou leitura (5s), sem expor detalhes internos (direção do vento fora de 0–360 vinda do provedor também é 502) e sem
 registrar as coordenadas do visitante em log (RNF-002); toda
 resposta de erro de qualquer rota (inclusive 404/405 e 500 não previsto, com
-detail "Erro interno do servidor.") é `application/problem+json`; a resposta
+detail "Erro interno do servidor.") é `application/problem+json`; os 4xx da
+infraestrutura (exceto 400) têm detail fixo em pt-BR (ex.: 404 "Recurso não
+encontrado.", 405 "Método não permitido."); a resposta
 de sucesso de `GET /healthcheck` não muda.
 
 #### Cenário: Provedor indisponível (SCN-006, SCN-017)
@@ -274,7 +277,9 @@ com 2 casas; permissão negada → "Permissão de localização negada. Busque p
 nome da cidade."; indisponível, timeout ou sem suporte → "Não foi possível
 obter sua localização." (texto secundário, sem componente de erro); posição
 que chega depois de uma ação mais nova é descartada; em qualquer desfecho da
-localização o botão volta a ficar habilitado; a mensagem de localização deixa
+localização o botão volta a ficar habilitado; se a localização falhar enquanto
+um clima estava carregando, o placeholder é removido (o painel volta ao estado
+inicial); a mensagem de localização fica na região `aria-live`; a mensagem de localização deixa
 de ser exibida quando o Visitante do painel dispara uma nova ação (busca,
 escolha, localização ou "Tentar novamente").
 

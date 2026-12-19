@@ -32,8 +32,8 @@
 
 ## Gates
 
-- [ ] `sdd validate painel-clima`
-- [ ] `cd backend && ./mvnw test`; `cd frontend && npx ng test --watch=false` e `npx ng build` (com prerender); `GET /healthcheck` → "OK" (sem lint/E2E no projeto)
+- [x] `sdd validate painel-clima`
+- [x] `cd backend && ./mvnw test`; `cd frontend && npx ng test --watch=false` e `npx ng build` (com prerender); `GET /healthcheck` → "OK" (sem lint/E2E no projeto)
 - [x] review
 - [x] QA (inclui `@MANUAL-ONLY`: SCN-024, SCN-025, SCN-026, SCN-039, SCN-040)
-- [ ] fechamento
+- [x] fechamento

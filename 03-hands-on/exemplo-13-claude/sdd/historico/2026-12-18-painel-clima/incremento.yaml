@@ -1,5 +1,5 @@
 id: "painel-clima"
-status: bloqueado # proposto | especificado | em_execucao | consolidado | bloqueado
+status: consolidado # proposto | especificado | em_execucao | consolidado | bloqueado
 rigor: large
 criado_em: 2026-12-18
 responsavel: "Cézar Augusto"
@@ -13,4 +13,4 @@ artefatos:
   impacto_contratual: sdd/incrementos/painel-clima/impacto-contratual/
   tasks: sdd/incrementos/painel-clima/tasks/
 fechamento:
-  target: sdd/historico/YYYY-MM-DD-painel-clima
+  target: sdd/historico/2026-12-18-painel-clima
