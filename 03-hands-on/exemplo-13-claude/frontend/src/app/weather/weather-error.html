@@ -1,0 +1,17 @@
+<div role="alert" class="flex flex-col gap-4 border border-danger bg-surface p-6 md:p-10">
+  <div class="flex items-center gap-2">
+    <span class="material-symbols-sharp text-icon! text-danger" aria-hidden="true">error</span>
+    <h2 class="text-heading uppercase text-danger">Erro</h2>
+  </div>
+  <p class="text-body text-text">{{ message() }}</p>
+  <div>
+    <button
+      type="button"
+      (click)="retryRequested.emit()"
+      class="flex h-14 w-full items-center justify-center gap-2 border border-border-ghost px-4 text-body font-bold uppercase text-text hover:border-text hover:bg-surface md:w-auto"
+    >
+      <span class="material-symbols-sharp text-icon!" aria-hidden="true">refresh</span>
+      Tentar novamente
+    </button>
+  </div>
+</div>

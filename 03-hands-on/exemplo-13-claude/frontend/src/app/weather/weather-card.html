@@ -1,0 +1,44 @@
+<article class="flex min-h-90 flex-col gap-6 bg-surface p-6 md:p-10">
+  <header class="flex flex-col gap-1">
+    <h2 class="text-heading uppercase">{{ title() }}</h2>
+    <p class="text-caption text-text-muted">{{ subtitle() }}</p>
+  </header>
+  <div class="flex items-center gap-4">
+    <span class="material-symbols-sharp text-icon-lg! w-12" aria-hidden="true">{{
+      weather().icon
+    }}</span>
+    <div class="flex flex-col gap-1">
+      <p class="text-temp">{{ temperature() }}</p>
+      <p class="text-condition uppercase">{{ weather().description }}</p>
+    </div>
+  </div>
+  <dl class="grid grid-cols-1 gap-4 md:grid-cols-3">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-sharp text-icon! w-6" aria-hidden="true">thermostat</span>
+      <div>
+        <dt class="text-label uppercase">Sensação térmica</dt>
+        <dd class="text-metric">{{ apparent() }}</dd>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-sharp text-icon! w-6" aria-hidden="true"
+        >humidity_percentage</span
+      >
+      <div>
+        <dt class="text-label uppercase">Umidade</dt>
+        <dd class="text-metric">{{ weather().relativeHumidity }}%</dd>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-sharp text-icon! w-6" aria-hidden="true">air</span>
+      <div>
+        <dt class="text-label uppercase">Vento</dt>
+        <dd class="text-metric">{{ wind() }}</dd>
+      </div>
+    </div>
+  </dl>
+  <footer class="flex flex-col gap-1">
+    <p class="text-label uppercase">Atualizado às {{ time() }} (horário local)</p>
+    <p class="text-caption text-text-muted">Dados: Open-Meteo.com (CC BY 4.0)</p>
+  </footer>
+</article>

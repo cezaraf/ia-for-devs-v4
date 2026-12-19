@@ -1,0 +1,47 @@
+<div aria-busy="true" class="flex min-h-90 flex-col gap-6 bg-surface p-6 md:p-10">
+  <span class="sr-only">Carregando clima</span>
+  <div class="flex flex-col gap-1" aria-hidden="true">
+    <div class="text-heading w-1/2 animate-pulse bg-surface-raised motion-reduce:animate-none">
+      &nbsp;
+    </div>
+    <div class="text-caption w-1/3 animate-pulse bg-surface-raised motion-reduce:animate-none">
+      &nbsp;
+    </div>
+  </div>
+  <div class="flex items-center gap-4" aria-hidden="true">
+    <div class="text-icon-lg w-12 animate-pulse bg-surface-raised motion-reduce:animate-none">
+      &nbsp;
+    </div>
+    <div class="flex w-2/3 flex-col gap-1">
+      <div class="text-temp animate-pulse bg-surface-raised motion-reduce:animate-none">&nbsp;</div>
+      <div class="text-condition animate-pulse bg-surface-raised motion-reduce:animate-none">
+        &nbsp;
+      </div>
+    </div>
+  </div>
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-3" aria-hidden="true">
+    @for (i of [1, 2, 3]; track i) {
+      <div class="flex items-center gap-2">
+        <div class="text-icon w-6 animate-pulse bg-surface-raised motion-reduce:animate-none">
+          &nbsp;
+        </div>
+        <div class="flex w-2/3 flex-col">
+          <div class="text-label animate-pulse bg-surface-raised motion-reduce:animate-none">
+            &nbsp;
+          </div>
+          <div class="text-metric animate-pulse bg-surface-raised motion-reduce:animate-none">
+            &nbsp;
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+  <div class="flex flex-col gap-1" aria-hidden="true">
+    <div class="text-label w-2/3 animate-pulse bg-surface-raised motion-reduce:animate-none">
+      &nbsp;
+    </div>
+    <div class="text-caption w-1/2 animate-pulse bg-surface-raised motion-reduce:animate-none">
+      &nbsp;
+    </div>
+  </div>
+</div>

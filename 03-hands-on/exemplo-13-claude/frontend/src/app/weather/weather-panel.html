@@ -1,0 +1,44 @@
+<main class="mx-auto max-w-page px-6 py-6 md:px-10 md:py-12">
+  <h1 class="text-heading md:text-display uppercase">Clima</h1>
+  <div class="mt-6">
+    <app-city-search
+      [searching]="searching()"
+      [locating]="locating()"
+      (searchSubmitted)="onSearch($event)"
+      (locateRequested)="onLocate()"
+    />
+  </div>
+  <section aria-live="polite" class="mt-6">
+    @if (geoMessage()) {
+      <p class="mb-2 text-body text-text-muted">{{ geoMessage() }}</p>
+    }
+    @switch (view()) {
+      @case ('choosing') {
+        <app-city-result-list [cities]="cities()" (citySelected)="onSelect($event)" />
+      }
+      @case ('empty') {
+        <p class="text-body text-text-muted">Nenhuma cidade encontrada para "{{ query() }}".</p>
+        <p class="text-body text-text-muted">Tente "Cidade, UF" ou "Cidade, País".</p>
+      }
+      @case ('loading') {
+        <app-weather-skeleton />
+      }
+      @case ('success') {
+        @if (weather(); as w) {
+          <app-weather-card
+            [weather]="w"
+            [city]="city()"
+            [latitude]="coords().latitude"
+            [longitude]="coords().longitude"
+          />
+        }
+      }
+      @case ('error') {
+        <app-weather-error [message]="errorMessage()" (retryRequested)="onRetry()" />
+      }
+      @case ('idle') {
+        <p class="text-body text-text-muted">Digite uma cidade para ver o clima agora.</p>
+      }
+    }
+  </section>
+</main>

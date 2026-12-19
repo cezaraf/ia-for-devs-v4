@@ -1,0 +1,16 @@
+id: "painel-clima"
+status: bloqueado # proposto | especificado | em_execucao | consolidado | bloqueado
+rigor: large
+criado_em: 2026-12-18
+responsavel: "Cézar Augusto"
+dominios: [clima]
+contratos_lidos: []
+artefatos:
+  brief: sdd/incrementos/painel-clima/brief.md
+  prd: sdd/incrementos/painel-clima/prd.md
+  techspec: sdd/incrementos/painel-clima/techspec.md
+  execucao: sdd/incrementos/painel-clima/execucao.md
+  impacto_contratual: sdd/incrementos/painel-clima/impacto-contratual/
+  tasks: sdd/incrementos/painel-clima/tasks/
+fechamento:
+  target: sdd/historico/YYYY-MM-DD-painel-clima
