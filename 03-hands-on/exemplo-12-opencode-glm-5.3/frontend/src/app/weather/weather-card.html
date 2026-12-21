@@ -1,0 +1,36 @@
+<article class="bg-surface p-6 md:p-10">
+  <h2 class="text-heading uppercase">{{ title() }}</h2>
+  <p class="mt-1 text-caption text-text-muted uppercase">{{ subtitle() }}</p>
+
+  <div class="mt-4 flex items-center gap-4">
+    <span class="material-symbols-sharp text-icon-lg" aria-hidden="true">{{ weather().icon }}</span>
+    <span class="text-temp">{{ temperature() }}</span>
+  </div>
+  <p class="mt-2 text-condition uppercase">{{ weather().description }}</p>
+
+  <dl class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+    <div>
+      <dt class="flex items-center gap-2 text-label uppercase">
+        <span class="material-symbols-sharp text-icon" aria-hidden="true">thermostat</span>
+        Sensação térmica
+      </dt>
+      <dd class="mt-1 text-metric">{{ apparentTemperature() }}</dd>
+    </div>
+    <div>
+      <dt class="flex items-center gap-2 text-label uppercase">
+        <span class="material-symbols-sharp text-icon" aria-hidden="true">humidity_percentage</span>
+        Umidade
+      </dt>
+      <dd class="mt-1 text-metric">{{ humidity() }}</dd>
+    </div>
+    <div>
+      <dt class="flex items-center gap-2 text-label uppercase">
+        <span class="material-symbols-sharp text-icon" aria-hidden="true">air</span>
+        Vento
+      </dt>
+      <dd class="mt-1 text-metric">{{ wind() }}</dd>
+    </div>
+  </dl>
+
+  <p class="mt-6 text-label uppercase">Atualizado às {{ observedAt() }} (horário local)</p>
+</article>

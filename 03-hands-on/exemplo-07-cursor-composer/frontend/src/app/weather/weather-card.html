@@ -1,0 +1,47 @@
+<article class="radius-card min-h-[360px] bg-surface p-6 md:p-10">
+  <header class="mb-8 flex flex-col gap-2">
+    <h2 class="text-heading uppercase text-text">{{ placeTitle() }}</h2>
+    @if (placeSubtitle()) {
+      <p class="text-caption uppercase text-text-muted">{{ placeSubtitle() }}</p>
+    }
+  </header>
+
+  <div class="mb-6 flex flex-wrap items-center gap-4">
+    <span class="material-symbols-sharp text-icon-lg text-text" aria-hidden="true">{{
+      weather().icon
+    }}</span>
+    <p class="text-temp text-text">{{ temperatureRounded() }}°C</p>
+  </div>
+
+  <p class="text-condition uppercase text-text-muted">{{ weather().description }}</p>
+
+  <dl class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
+    <div class="flex flex-col gap-2">
+      <dt class="text-label flex items-center gap-2 uppercase text-text-muted">
+        <span class="material-symbols-sharp text-icon" aria-hidden="true">thermostat</span>
+        Sensação térmica
+      </dt>
+      <dd class="text-metric text-text">{{ Math.round(weather().apparentTemperature) }}°C</dd>
+    </div>
+    <div class="flex flex-col gap-2">
+      <dt class="text-label flex items-center gap-2 uppercase text-text-muted">
+        <span class="material-symbols-sharp text-icon" aria-hidden="true">humidity_percentage</span>
+        Umidade
+      </dt>
+      <dd class="text-metric text-text">{{ weather().relativeHumidity }}%</dd>
+    </div>
+    <div class="flex flex-col gap-2">
+      <dt class="text-label flex items-center gap-2 uppercase text-text-muted">
+        <span class="material-symbols-sharp text-icon" aria-hidden="true">air</span>
+        Vento
+      </dt>
+      <dd class="text-metric text-text">
+        {{ Math.round(weather().windSpeed) }} km/h {{ weather().windDirectionCardinal }}
+      </dd>
+    </div>
+  </dl>
+
+  <p class="text-label mt-10 uppercase text-text-muted">
+    Atualizado às {{ observedTime() }} (horário local)
+  </p>
+</article>

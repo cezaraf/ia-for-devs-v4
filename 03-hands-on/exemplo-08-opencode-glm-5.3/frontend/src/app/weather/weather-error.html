@@ -1,0 +1,15 @@
+<section role="alert" class="border border-danger bg-surface px-6 py-6 md:px-10 md:py-10">
+  <div class="flex items-center gap-4">
+    <span class="material-symbols-sharp text-icon text-danger" aria-hidden="true">error</span>
+    <h2 class="text-body font-bold uppercase text-danger">Erro</h2>
+  </div>
+  <p class="mt-4 text-body text-text">{{ message() }}</p>
+  <button
+    type="button"
+    class="mt-8 flex h-14 items-center justify-center gap-2 border border-border-ghost bg-transparent px-4 font-bold uppercase text-body text-text hover:border-text hover:bg-surface"
+    (click)="retry()"
+  >
+    <span class="material-symbols-sharp text-icon" aria-hidden="true">refresh</span>
+    Tentar novamente
+  </button>
+</section>

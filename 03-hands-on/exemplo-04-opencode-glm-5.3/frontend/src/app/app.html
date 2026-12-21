@@ -1,0 +1,128 @@
+<main class="flex min-h-dvh items-center justify-center bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-700 p-4">
+  <section class="w-full max-w-xl rounded-3xl bg-white/95 p-6 shadow-2xl backdrop-blur sm:p-8">
+    <header class="mb-6 text-center">
+      <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+        ⛅ Painel de Clima
+      </h1>
+      <p class="mt-1 text-sm text-slate-500">
+        Digite uma cidade e veja o clima atual (dados via Open-Meteo).
+      </p>
+    </header>
+
+    <form class="flex flex-col gap-2 sm:flex-row" (ngSubmit)="search()">
+      <input
+        type="text"
+        name="city"
+        [value]="query()"
+        (input)="onInput($event)"
+        placeholder="Ex.: São Paulo"
+        aria-label="Nome da cidade"
+        autocomplete="off"
+        class="w-full flex-1 rounded-xl border border-slate-300 px-4 py-3 text-slate-900 shadow-sm outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
+      />
+      <button
+        type="submit"
+        [disabled]="loading() || !query().trim()"
+        class="rounded-xl bg-sky-600 px-5 py-3 font-medium text-white shadow-sm transition hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        @if (loading()) {
+          Buscando…
+        } @else {
+          Buscar
+        }
+      </button>
+    </form>
+
+    @if (geolocationSupported) {
+      <button
+        type="button"
+        (click)="useMyLocation()"
+        [disabled]="locating()"
+        class="mt-3 w-full rounded-xl border border-sky-200 bg-sky-50 px-4 py-2.5 text-sm font-medium text-sky-700 transition hover:bg-sky-100 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        @if (locating()) {
+          Obtendo sua localização…
+        } @else {
+          📍 Usar minha localização
+        }
+      </button>
+    }
+
+    @if (error(); as errorMessage) {
+      <p
+        role="alert"
+        class="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      >
+        {{ errorMessage }}
+      </p>
+    }
+
+    @if (weather(); as data) {
+      <article class="mt-6 rounded-2xl bg-gradient-to-br from-sky-50 to-indigo-50 p-6">
+        <header class="flex items-start justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-semibold text-slate-900">
+              @if (fromGeolocation() && !data.city) {
+                Sua localização
+              } @else {
+                {{ data.city }}
+              }
+            </h2>
+            @if (locationLabel(data)) {
+              <p class="text-sm text-slate-500">{{ locationLabel(data) }}</p>
+            }
+          </div>
+          <span class="text-5xl" aria-hidden="true">{{ emojiFor(data) }}</span>
+        </header>
+
+        <p class="mt-4 text-5xl font-bold tracking-tight text-slate-900">
+          {{ data.temperature }}°C
+        </p>
+        <p class="mt-1 text-lg text-slate-600">
+          {{ data.description }}
+          <span class="text-sm text-slate-400">
+            (sensação de {{ data.apparentTemperature }}°C)
+          </span>
+        </p>
+
+        <dl class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div class="rounded-xl bg-white/80 p-3 text-center shadow-sm">
+            <dt class="text-xs text-slate-500">Umidade</dt>
+            <dd class="text-lg font-semibold text-slate-900">{{ data.humidity }}%</dd>
+          </div>
+          <div class="rounded-xl bg-white/80 p-3 text-center shadow-sm">
+            <dt class="text-xs text-slate-500">Vento</dt>
+            <dd class="text-lg font-semibold text-slate-900">{{ data.windSpeed }} km/h</dd>
+          </div>
+          <div class="rounded-xl bg-white/80 p-3 text-center shadow-sm">
+            <dt class="text-xs text-slate-500">Precipitação</dt>
+            <dd class="text-lg font-semibold text-slate-900">{{ data.precipitation }} mm</dd>
+          </div>
+          <div class="rounded-xl bg-white/80 p-3 text-center shadow-sm">
+            <dt class="text-xs text-slate-500">Período</dt>
+            <dd class="text-lg font-semibold text-slate-900">
+              {{ data.isDay ? 'Dia' : 'Noite' }}
+            </dd>
+          </div>
+        </dl>
+      </article>
+    } @else {
+      <p class="mt-6 text-center text-sm text-slate-400">
+        Nenhuma busca ainda — digite uma cidade ou use sua localização.
+      </p>
+    }
+
+    <footer class="mt-6 text-center text-xs text-slate-400">
+      Dados fornecidos pela
+      <a
+        href="https://open-meteo.com/"
+        target="_blank"
+        rel="noopener"
+        class="underline hover:text-sky-600"
+      >
+        Open-Meteo
+      </a>
+      , obtidos através do backend em <code>localhost:8083</code>.
+    </footer>
+  </section>
+</main>

@@ -1,0 +1,16 @@
+<ul class="flex flex-col gap-2">
+  @for (city of cities(); track city.id) {
+    <li>
+      <button
+        type="button"
+        class="flex w-full flex-col justify-center bg-surface px-4 min-h-14 text-left text-body hover:bg-surface-raised"
+        (click)="select(city)"
+      >
+        <span>{{ city.name }}</span>
+        @if (region(city)) {
+          <span class="text-caption text-text-muted">{{ region(city) }}</span>
+        }
+      </button>
+    </li>
+  }
+</ul>

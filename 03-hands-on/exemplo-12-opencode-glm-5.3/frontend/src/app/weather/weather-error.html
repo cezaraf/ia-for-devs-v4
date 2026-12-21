@@ -1,0 +1,15 @@
+<div role="alert" class="border border-danger bg-surface p-6 md:p-10">
+  <div class="flex items-center gap-2">
+    <span class="material-symbols-sharp text-icon text-danger" aria-hidden="true">error</span>
+    <h2 class="text-condition uppercase text-danger">Erro</h2>
+  </div>
+  <p class="mt-2 text-body">{{ message() }}</p>
+  <button
+    type="button"
+    class="mt-6 inline-flex h-14 items-center justify-center gap-2 border border-border-ghost px-4 text-body font-bold uppercase text-text hover:bg-surface hover:border-text"
+    (click)="retry()"
+  >
+    <span class="material-symbols-sharp text-icon" aria-hidden="true">refresh</span>
+    <span>Tentar novamente</span>
+  </button>
+</div>

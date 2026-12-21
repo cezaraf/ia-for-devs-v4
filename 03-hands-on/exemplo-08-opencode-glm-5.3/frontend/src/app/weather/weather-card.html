@@ -1,0 +1,41 @@
+<section class="min-h-90 bg-surface px-6 py-6 md:px-10 md:py-10">
+  <h2 class="text-heading uppercase text-text">{{ placeName() }}</h2>
+  <p class="text-caption text-text-muted uppercase">{{ placeDetail() }}</p>
+  <div class="mt-8 flex items-center gap-4">
+    <span class="material-symbols-sharp text-icon-lg text-text" aria-hidden="true">
+      {{ weather().icon }}
+    </span>
+    <p class="mt-2 text-temp text-text">{{ temperatureText }}</p>
+  </div>
+  <p class="mt-2 text-condition uppercase text-text-muted">{{ weather().description }}</p>
+  <dl class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
+    <div class="flex flex-col gap-2">
+      <dt class="text-label uppercase text-text-muted">
+        <span class="material-symbols-sharp align-middle text-icon" aria-hidden="true">
+          thermostat
+        </span>
+        Sensação térmica
+      </dt>
+      <dd class="text-metric text-text">{{ apparentTemperatureText }}</dd>
+    </div>
+    <div class="flex flex-col gap-2">
+      <dt class="text-label uppercase text-text-muted">
+        <span class="material-symbols-sharp align-middle text-icon" aria-hidden="true">
+          humidity_percentage
+        </span>
+        Umidade
+      </dt>
+      <dd class="text-metric text-text">{{ weather().relativeHumidity }}%</dd>
+    </div>
+    <div class="flex flex-col gap-2">
+      <dt class="text-label uppercase text-text-muted">
+        <span class="material-symbols-sharp align-middle text-icon" aria-hidden="true">air</span>
+        Vento
+      </dt>
+      <dd class="text-metric text-text">{{ windText }}</dd>
+    </div>
+  </dl>
+  <p class="mt-8 text-label uppercase text-text-muted">
+    Atualizado às {{ observedTime }} (horário local)
+  </p>
+</section>

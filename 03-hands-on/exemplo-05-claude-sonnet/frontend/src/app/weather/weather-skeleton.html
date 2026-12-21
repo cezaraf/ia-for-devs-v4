@@ -1,0 +1,26 @@
+<section
+  aria-busy="true"
+  class="flex min-h-90 flex-col gap-6 bg-surface p-6 motion-safe:animate-pulse md:p-10"
+>
+  <span class="sr-only">Carregando clima</span>
+  <header aria-hidden="true">
+    <div class="w-48 bg-surface-raised text-heading">&nbsp;</div>
+    <div class="w-32 bg-surface-raised text-caption">&nbsp;</div>
+  </header>
+  <div class="flex items-center gap-4" aria-hidden="true">
+    <div class="size-12 bg-surface-raised"></div>
+    <div class="w-40 bg-surface-raised text-temp">&nbsp;</div>
+  </div>
+  <div class="w-40 bg-surface-raised text-condition" aria-hidden="true">&nbsp;</div>
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-3" aria-hidden="true">
+    @for (i of indicators; track i) {
+      <div>
+        <div class="flex h-6 items-center">
+          <div class="w-24 bg-surface-raised text-label">&nbsp;</div>
+        </div>
+        <div class="w-16 bg-surface-raised text-metric">&nbsp;</div>
+      </div>
+    }
+  </div>
+  <div class="w-48 bg-surface-raised text-label" aria-hidden="true">&nbsp;</div>
+</section>

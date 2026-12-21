@@ -1,0 +1,39 @@
+<main class="mx-auto flex w-full max-w-page flex-col gap-8 px-6 py-6 md:px-10 md:py-12">
+  <h1 class="text-heading uppercase md:text-display">Clima</h1>
+
+  <app-city-search
+    [searching]="searching()"
+    [locating]="locating()"
+    (searchSubmitted)="search($event)"
+    (locateRequested)="locate()"
+  />
+
+  @if (geoMessage()) {
+    <p class="text-body text-text-muted">{{ geoMessage() }}</p>
+  }
+
+  <div aria-live="polite">
+    @let v = view();
+    @if (v.kind === 'idle') {
+      <p class="text-body text-text-muted">Digite uma cidade para ver o clima agora.</p>
+    } @else if (v.kind === 'empty') {
+      <div class="flex flex-col gap-2">
+        <p class="text-body">Nenhuma cidade encontrada para "{{ v.query }}".</p>
+        <p class="text-body text-text-muted">Tente "Cidade, UF" ou "Cidade, País".</p>
+      </div>
+    } @else if (v.kind === 'choosing') {
+      <app-city-result-list [cities]="v.cities" (citySelected)="loadWeather($event)" />
+    } @else if (v.kind === 'loading') {
+      <app-weather-skeleton />
+    } @else if (v.kind === 'success') {
+      <app-weather-card
+        [weather]="v.weather"
+        [city]="v.city"
+        [latitude]="v.latitude"
+        [longitude]="v.longitude"
+      />
+    } @else if (v.kind === 'error') {
+      <app-weather-error [message]="v.message" (retryRequested)="retryLast()" />
+    }
+  </div>
+</main>

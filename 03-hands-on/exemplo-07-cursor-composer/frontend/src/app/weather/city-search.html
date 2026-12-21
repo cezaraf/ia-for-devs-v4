@@ -1,0 +1,49 @@
+<div class="flex w-full flex-col gap-2 md:flex-row md:items-start">
+  <div class="flex w-full flex-1 flex-col gap-2">
+    <label class="text-label uppercase text-text" for="city-query">Cidade</label>
+    <input
+      id="city-query"
+      type="search"
+      maxlength="100"
+      autocomplete="off"
+      class="radius-control h-14 w-full border border-border bg-bg px-4 text-body text-text"
+      [formControl]="queryControl"
+      [attr.aria-invalid]="validationError() || inlineMessage() ? true : null"
+      [attr.aria-describedby]="
+        validationError() ? 'city-error' : inlineMessage() ? 'city-inline' : null
+      "
+      (keydown.enter)="onEnter($event)"
+    />
+    @if (validationError()) {
+      <p id="city-error" class="text-body text-text-muted">{{ validationError() }}</p>
+    } @else if (inlineMessage()) {
+      <p id="city-inline" class="text-body text-text-muted">{{ inlineMessage() }}</p>
+    }
+  </div>
+
+  <div class="flex w-full flex-col gap-2 md:w-auto md:flex-row md:pt-8">
+    <button
+      type="button"
+      class="radius-control flex h-14 items-center justify-center gap-2 bg-accent px-6 text-body font-bold uppercase text-on-accent hover:bg-accent-hover disabled:opacity-60 md:px-6"
+      [disabled]="searching()"
+      [attr.aria-busy]="searching() ? true : null"
+      (click)="onSubmit()"
+    >
+      <span class="material-symbols-sharp text-icon" aria-hidden="true">search</span>
+      Buscar
+    </button>
+    <button
+      type="button"
+      class="radius-control flex h-14 items-center justify-center gap-2 border border-border-ghost px-4 text-body font-bold uppercase text-text hover:border-text hover:bg-surface disabled:opacity-60"
+      [disabled]="locating()"
+      (click)="onLocate()"
+    >
+      <span class="material-symbols-sharp text-icon" aria-hidden="true">my_location</span>
+      @if (locating()) {
+        Localizando…
+      } @else {
+        Usar minha localização
+      }
+    </button>
+  </div>
+</div>

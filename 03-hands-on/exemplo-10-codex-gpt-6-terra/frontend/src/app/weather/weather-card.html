@@ -1,0 +1,9 @@
+<article class="weather-card bg-surface p-6 md:p-10">
+  <div><h2 class="text-heading uppercase">{{ city()?.name || 'Sua localização' }}</h2><p class="text-caption text-text-muted uppercase">@if (city()) { {{ region() }} } @else { {{ latitude() | number:'1.2-2' }}, {{ longitude() | number:'1.2-2' }} }</p></div>
+  <div class="flex items-center gap-4 my-6"><span class="material-symbols-sharp text-icon-lg" aria-hidden="true">{{ weather().icon }}</span><div><p class="text-temp">{{ round(weather().temperature) }}°C</p><p class="text-condition uppercase">{{ weather().description }}</p></div></div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div><p class="text-label uppercase text-text-muted"><span class="material-symbols-sharp text-icon align-middle" aria-hidden="true">thermostat</span> Sensação térmica</p><p class="text-metric">{{ round(weather().apparentTemperature) }}°C</p></div>
+    <div><p class="text-label uppercase text-text-muted"><span class="material-symbols-sharp text-icon align-middle" aria-hidden="true">humidity_percentage</span> Umidade</p><p class="text-metric">{{ weather().relativeHumidity }}%</p></div>
+    <div><p class="text-label uppercase text-text-muted"><span class="material-symbols-sharp text-icon align-middle" aria-hidden="true">air</span> Vento</p><p class="text-metric">{{ round(weather().windSpeed) }} km/h {{ weather().windDirectionCardinal }}</p></div>
+  </div><p class="mt-6 text-label text-text-muted">Atualizado às {{ weather().observedAt.slice(11,16) }} (horário local)</p>
+</article>

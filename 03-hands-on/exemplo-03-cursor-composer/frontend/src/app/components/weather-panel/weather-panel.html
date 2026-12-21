@@ -1,0 +1,61 @@
+<section class="weather-shell">
+  <header class="weather-header">
+    <p class="eyebrow">Previsão do tempo</p>
+    <h1>Clima agora</h1>
+    <p class="subtitle">Digite uma cidade ou use sua localização para consultar o clima atual.</p>
+  </header>
+
+  <form class="search-row" (ngSubmit)="search()">
+    <label class="sr-only" for="city">Cidade</label>
+    <input
+      id="city"
+      name="city"
+      type="text"
+      placeholder="Ex.: São Paulo"
+      [(ngModel)]="city"
+      autocomplete="off"
+    />
+    <button type="submit" [disabled]="loading()">Buscar</button>
+    <button type="button" class="secondary" (click)="useMyLocation()" [disabled]="loading()">
+      Minha localização
+    </button>
+  </form>
+
+  @if (geoHint()) {
+    <p class="hint">{{ geoHint() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="status">Carregando clima...</p>
+  }
+
+  @if (error()) {
+    <p class="status error" role="alert">{{ error() }}</p>
+  }
+
+  @if (weather(); as data) {
+    <article class="weather-card">
+      <div class="weather-main">
+        <p class="place">{{ locationLine(data) }}</p>
+        <p class="condition">{{ data.weatherDescription }}</p>
+        <p class="temperature">{{ data.temperatureCelsius | number: '1.0-1' }}°C</p>
+        <p class="meta">Atualizado em {{ formatObservedAt(data.observedAt) }}</p>
+      </div>
+
+      <dl class="metrics">
+        <div>
+          <dt>Sensação</dt>
+          <dd>{{ data.apparentTemperatureCelsius | number: '1.0-1' }}°C</dd>
+        </div>
+        <div>
+          <dt>Umidade</dt>
+          <dd>{{ data.relativeHumidityPercent }}%</dd>
+        </div>
+        <div>
+          <dt>Vento</dt>
+          <dd>{{ data.windSpeedKmh | number: '1.0-1' }} km/h</dd>
+        </div>
+      </dl>
+    </article>
+  }
+</section>

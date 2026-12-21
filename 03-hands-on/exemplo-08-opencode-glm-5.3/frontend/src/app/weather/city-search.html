@@ -1,0 +1,39 @@
+<form class="flex flex-col gap-2" [formGroup]="form" (ngSubmit)="submit()">
+  <label class="text-body" for="city-input">Cidade</label>
+  <div class="flex flex-col gap-2 md:flex-row">
+    <input
+      id="city-input"
+      type="search"
+      class="h-14 w-full border border-border bg-bg px-4 text-body text-text placeholder:text-text-muted focus:border-focus md:flex-1"
+      formControlName="name"
+      maxlength="100"
+      autocomplete="off"
+      [attr.aria-invalid]="invalidLength()"
+      [attr.aria-describedby]="invalidLength() ? 'city-input-error' : null"
+    />
+    <button
+      type="submit"
+      class="flex h-14 items-center justify-center gap-2 bg-accent px-6 font-bold uppercase text-body text-on-accent hover:bg-accent-hover disabled:opacity-60"
+      [disabled]="searching()"
+      [attr.aria-busy]="searching()"
+    >
+      <span class="material-symbols-sharp text-icon" aria-hidden="true">search</span>
+      Buscar
+    </button>
+    <button
+      type="button"
+      class="flex h-14 items-center justify-center gap-2 border border-border-ghost bg-transparent px-4 font-bold uppercase text-body text-text hover:border-text hover:bg-surface disabled:opacity-60"
+      (click)="locate()"
+      [disabled]="locating()"
+      [attr.aria-busy]="locating()"
+    >
+      <span class="material-symbols-sharp text-icon" aria-hidden="true">my_location</span>
+      {{ locating() ? 'Localizando…' : 'Usar minha localização' }}
+    </button>
+  </div>
+  @if (invalidLength()) {
+    <p id="city-input-error" class="text-caption text-text-muted">
+      Digite ao menos 2 caracteres.
+    </p>
+  }
+</form>

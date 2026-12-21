@@ -1,0 +1,9 @@
+<form (submit)="submit(); $event.preventDefault()" novalidate>
+  <label for="city" class="block mb-2 text-body">Cidade</label>
+  <div class="flex flex-col md:flex-row gap-2">
+    <input id="city" type="search" maxlength="100" autocomplete="off" [formControl]="name" [attr.aria-invalid]="invalid() ? 'true' : null" [attr.aria-describedby]="invalid() ? 'city-error' : null" class="h-14 min-w-0 flex-1 border border-border bg-bg px-4 text-body" />
+    <button type="submit" [disabled]="searching()" [attr.aria-busy]="searching()" class="h-14 flex items-center justify-center gap-2 bg-accent px-6 text-on-accent text-body font-bold uppercase hover:bg-accent-hover disabled:opacity-50"><span class="material-symbols-sharp text-icon" aria-hidden="true">search</span>Buscar</button>
+    <button type="button" (click)="locateRequested.emit()" [disabled]="locating()" class="h-14 flex items-center justify-center gap-2 border border-border-ghost px-4 text-body font-bold uppercase hover:bg-surface hover:border-text disabled:opacity-50"><span class="material-symbols-sharp text-icon" aria-hidden="true">my_location</span>{{ locating() ? 'Localizando…' : 'Usar minha localização' }}</button>
+  </div>
+  @if (invalid()) { <p id="city-error" class="mt-2 text-body text-text-muted">Digite ao menos 2 caracteres.</p> }
+</form>

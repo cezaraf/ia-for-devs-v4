@@ -1,0 +1,37 @@
+<section class="flex min-h-90 flex-col gap-6 bg-surface p-6 md:p-10">
+  <header>
+    <h2 class="text-heading uppercase">{{ title() }}</h2>
+    <p class="text-caption text-text-muted">{{ subtitle() || '\u00A0' }}</p>
+  </header>
+  <div class="flex items-center gap-4">
+    <span class="material-symbols-sharp text-icon-lg!" aria-hidden="true">{{
+      weather().icon
+    }}</span>
+    <span class="text-temp">{{ temperature() }}°C</span>
+  </div>
+  <p class="text-condition uppercase">{{ weather().description }}</p>
+  <dl class="m-0 grid grid-cols-1 gap-4 md:grid-cols-3">
+    <div>
+      <dt class="flex items-center gap-2 text-text-muted">
+        <span class="material-symbols-sharp text-icon" aria-hidden="true">thermostat</span>
+        <span class="text-label uppercase">Sensação térmica</span>
+      </dt>
+      <dd class="m-0 text-metric">{{ apparent() }}°C</dd>
+    </div>
+    <div>
+      <dt class="flex items-center gap-2 text-text-muted">
+        <span class="material-symbols-sharp text-icon" aria-hidden="true">humidity_percentage</span>
+        <span class="text-label uppercase">Umidade</span>
+      </dt>
+      <dd class="m-0 text-metric">{{ weather().relativeHumidity }}%</dd>
+    </div>
+    <div>
+      <dt class="flex items-center gap-2 text-text-muted">
+        <span class="material-symbols-sharp text-icon" aria-hidden="true">air</span>
+        <span class="text-label uppercase">Vento</span>
+      </dt>
+      <dd class="m-0 text-metric">{{ wind() }}</dd>
+    </div>
+  </dl>
+  <p class="text-label text-text-muted uppercase">Atualizado às {{ time() }} (horário local)</p>
+</section>

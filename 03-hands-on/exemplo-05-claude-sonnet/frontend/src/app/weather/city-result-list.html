@@ -1,0 +1,16 @@
+<ul class="m-0 flex list-none flex-col gap-2 p-0">
+  @for (city of cities(); track city.id) {
+    <li>
+      <button
+        type="button"
+        (click)="citySelected.emit(city)"
+        class="group min-h-14 w-full cursor-pointer bg-surface p-4 text-left text-text hover:bg-surface-raised"
+      >
+        <span class="block text-body uppercase">{{ city.name }}</span>
+        <span class="block text-caption text-text-muted group-hover:text-text">{{
+          detail(city)
+        }}</span>
+      </button>
+    </li>
+  }
+</ul>

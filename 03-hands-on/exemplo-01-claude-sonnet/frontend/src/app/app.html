@@ -1,0 +1,32 @@
+<main class="mx-auto max-w-md p-6">
+  <h1 class="mb-4 text-2xl font-bold">Painel de clima</h1>
+
+  <form class="flex gap-2" (ngSubmit)="search()">
+    <input name="city" [(ngModel)]="city" placeholder="Digite uma cidade" aria-label="Cidade"
+      class="min-w-0 flex-1 rounded border px-3 py-2" />
+    <button type="submit" [disabled]="loading()" class="rounded bg-blue-600 px-4 py-2 text-white disabled:opacity-50">
+      Buscar
+    </button>
+  </form>
+  @if (canLocate) {
+    <button type="button" (click)="locate()" [disabled]="loading()" class="mt-2 text-sm text-blue-700 underline">
+      Usar minha localização
+    </button>
+  }
+
+  @if (loading()) { <p class="mt-4" role="status">Carregando…</p> }
+  @if (error(); as e) { <p class="mt-4 text-red-700" role="alert">{{ e }}</p> }
+
+  @if (weather(); as w) {
+    <section class="mt-4 rounded border p-4" aria-live="polite">
+      <h2 class="text-xl font-semibold">{{ w.city }}@if (w.country) {, {{ w.country }}}</h2>
+      <p class="text-5xl font-bold">{{ w.current.temperature_2m }}°C</p>
+      <p>{{ describe(w.current.weather_code) }}</p>
+      <dl class="mt-2 grid grid-cols-2 gap-1 text-sm">
+        <dt>Sensação</dt><dd>{{ w.current.apparent_temperature }}°C</dd>
+        <dt>Umidade</dt><dd>{{ w.current.relative_humidity_2m }}%</dd>
+        <dt>Vento</dt><dd>{{ w.current.wind_speed_10m }} km/h</dd>
+      </dl>
+    </section>
+  }
+</main>

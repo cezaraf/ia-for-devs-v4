@@ -1,0 +1,1 @@
+<ul class="flex flex-col gap-2">@for (city of cities(); track city.id) { <li><button type="button" (click)="citySelected.emit(city)" class="min-h-14 w-full bg-surface p-4 text-left hover:bg-surface-raised"><span class="block text-body">{{ city.name }}</span><span class="block text-caption text-text-muted">{{ details(city) }}</span></button></li> }</ul>

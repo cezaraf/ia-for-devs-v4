@@ -1,0 +1,26 @@
+<section aria-busy="true" class="flex min-h-90 flex-col gap-6 bg-surface p-6 md:p-10">
+  <span class="sr-only">Carregando clima</span>
+  <div aria-hidden="true">
+    <div class="skeleton-pulse w-2/3 bg-surface-raised text-heading">&nbsp;</div>
+    <div class="skeleton-pulse w-1/3 bg-surface-raised text-caption">&nbsp;</div>
+  </div>
+
+  <div aria-hidden="true" class="flex items-center gap-6">
+    <div class="skeleton-pulse size-12 shrink-0 bg-surface-raised"></div>
+    <div class="w-40">
+      <div class="skeleton-pulse bg-surface-raised text-temp">&nbsp;</div>
+      <div class="skeleton-pulse bg-surface-raised text-condition">&nbsp;</div>
+    </div>
+  </div>
+
+  <div aria-hidden="true" class="grid grid-cols-1 gap-6 md:grid-cols-3">
+    @for (n of [1, 2, 3]; track n) {
+      <div>
+        <div class="skeleton-pulse w-2/3 bg-surface-raised text-label">&nbsp;</div>
+        <div class="skeleton-pulse w-1/2 bg-surface-raised text-metric">&nbsp;</div>
+      </div>
+    }
+  </div>
+
+  <div aria-hidden="true" class="skeleton-pulse w-1/2 bg-surface-raised text-label">&nbsp;</div>
+</section>

@@ -1,0 +1,14 @@
+<main class="page">
+  <div class="shell">
+    <header><span class="brand-icon">☼</span><span>céu<span class="brand-dot">.</span></span><span class="header-note">SEU PAINEL DE CLIMA</span></header>
+    <section class="intro"><div class="eyebrow"><span></span> O TEMPO, AGORA</div><h1>Um olhar para<br>o <em>céu.</em></h1><p>Descubra as condições atuais em qualquer cidade do mundo.</p></section>
+    <form class="search" (ngSubmit)="search()"><label for="city">Onde você quer saber?</label><div class="search-row"><span aria-hidden="true">⌕</span><input id="city" name="city" [(ngModel)]="city" placeholder="Digite o nome de uma cidade" maxlength="100" required><button type="submit" [disabled]="loading() || !city.trim()">{{ loading() ? 'Buscando...' : 'Consultar' }} <span aria-hidden="true">↗</span></button></div></form>
+    <div aria-live="polite">
+      @if (error()) { <p class="error">{{ error() }}</p> }
+      @if (weather(); as w) {
+        <section class="weather"><div class="weather-top"><div><div class="eyebrow light">CONDIÇÕES ATUAIS</div><h2>{{ w.location.name }}</h2><p>{{ w.location.admin1 ? w.location.admin1 + ', ' : '' }}{{ w.location.country }}</p></div><span class="weather-icon">☁</span></div><div class="temperature">{{ w.current.temperature_2m }}<span>°C</span></div><div class="condition">{{ description(w.current.weather_code) }}</div><div class="metrics"><div><span>SENSAÇÃO TÉRMICA</span><strong>{{ w.current.apparent_temperature }}°C</strong></div><div><span>UMIDADE</span><strong>{{ w.current.relative_humidity_2m }}%</strong></div><div><span>VENTO</span><strong>{{ w.current.wind_speed_10m }} km/h</strong></div></div><p class="updated">Observação local: {{ w.current.time.replace('T', ' ') }}</p></section>
+      } @else if (!loading() && !error()) { <div class="empty"><span>✳</span><div><strong>O céu está esperando.</strong><p>Pesquise uma cidade para começar.</p></div></div> }
+    </div>
+    <footer><span>FEITO PARA OLHAR PARA CIMA ↑</span><span>Dados por Open-Meteo</span></footer>
+  </div>
+</main>

@@ -1,0 +1,60 @@
+<div class="mx-auto max-w-page px-6 py-6 md:px-10 md:py-12">
+  <h1 class="text-heading uppercase text-text md:text-display">Clima</h1>
+
+  <div class="mt-8">
+    <app-city-search
+      [searching]="phase() === 'searching'"
+      [locating]="locating()"
+      [inlineMessage]="inlineMessage()"
+      (searchSubmitted)="onSearchSubmitted($event)"
+      (locateRequested)="onLocateRequested()"
+    />
+  </div>
+
+  <section class="mt-10" aria-live="polite">
+    @if (phase() === 'idle') {
+      <p class="text-body text-text-muted">Digite uma cidade para ver o clima agora.</p>
+    }
+
+    @if (phase() === 'choosing') {
+      <app-city-result-list [cities]="cities()" (citySelected)="onCitySelected($event)" />
+    }
+
+    @if (phase() === 'empty') {
+      <p class="text-body text-text">
+        Nenhuma cidade encontrada para "{{ emptyQuery() }}".
+      </p>
+      <p class="mt-2 text-body text-text-muted">
+        Tente "Cidade, UF" ou "Cidade, País".
+      </p>
+    }
+
+    @if (phase() === 'searching' && weather()) {
+      <app-weather-card
+        [weather]="weather()!"
+        [city]="selectedCity()"
+        [usingDeviceLocation]="usingDeviceLocation()"
+        [deviceLatitude]="deviceLatitude()"
+        [deviceLongitude]="deviceLongitude()"
+      />
+    }
+
+    @if (phase() === 'loading') {
+      <app-weather-skeleton />
+    }
+
+    @if (phase() === 'success' && weather()) {
+      <app-weather-card
+        [weather]="weather()!"
+        [city]="selectedCity()"
+        [usingDeviceLocation]="usingDeviceLocation()"
+        [deviceLatitude]="deviceLatitude()"
+        [deviceLongitude]="deviceLongitude()"
+      />
+    }
+
+    @if (phase() === 'error') {
+      <app-weather-error [message]="errorMessage()" (retryRequested)="onRetry()" />
+    }
+  </section>
+</div>

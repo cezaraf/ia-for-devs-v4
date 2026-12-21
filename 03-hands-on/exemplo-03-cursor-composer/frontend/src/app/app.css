@@ -1,0 +1,12 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at top left, #dbeafe 0%, transparent 45%),
+    radial-gradient(circle at top right, #cffafe 0%, transparent 40%),
+    #f8fafc;
+}
+
+.app-shell {
+  min-height: 100dvh;
+}
